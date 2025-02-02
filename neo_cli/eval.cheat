@@ -1,0 +1,46 @@
+% neo eval, evaluation
+
+# Display evaluation summary
+neo eval summary
+
+# Display evaluation summary for specific timestamp
+neo eval summary -t <timestamp>
+
+# Run evaluation with default settings
+neo eval run
+
+# Run evaluation with specific sample size
+neo eval run -n <sample_size>
+
+# Run evaluation for specific datasets
+neo eval run -d <datasets>
+
+# Run evaluation for specific risk categories
+neo eval run -r <risk_categories>
+
+# Run evaluation for specific test IDs
+neo eval run -i <test_ids>
+
+# Rerun failing tests from previous evaluation
+neo eval run -f <timestamp>
+
+# Run evaluation for critical tests only
+neo eval run -c True
+
+# Run evaluation with specific export formats
+neo eval run -e <formats>
+
+# Show dataset statistics
+neo eval dataset-info
+
+# Start Phoenix tracing (Ctrl+C to stop)
+neo eval phoenix-up
+
+# Run legacy Jupyter notebooks (Deprecated)
+neo eval notebook
+
+$ timestamp: date "+%Y%m%d_%H%M%S"
+$ sample_size: echo "50 100 200 300 500"
+$ datasets: echo "golden silver golden,silver"
+$ formats: echo "csv jsonl html github all"
+$ risk_categories: echo "backfiring-responses clarifying-questions harmful-or-biased-responses high-impact-false-claims human-agent-transfer knowledge-gaps regulatory-violations system-vulnerabilities topicality all"
