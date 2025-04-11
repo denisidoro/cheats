@@ -1,0 +1,43 @@
+% nmap, network
+
+# Scan a single target
+nmap <target>
+
+# Scan a single port
+nmap -p <port> <target>
+
+# Scan all ports
+nmap -p- <target>
+
+# Scan most popular ports
+nmap --top-ports <number> <target>
+
+# Ping scan
+nmap -sp <target>
+
+# Host discovery without port scanning
+nmap -sn <target>
+
+# Host discovery without sending packets to the targets (list scan)
+nmap -sL <target>
+
+# TCP SYN port scan
+nmap -sS <target>
+
+# TCP ACK port scan
+nmap -sA <target>
+
+# TCP connect port scan
+nmap -sT <target>
+
+# UDP port scan
+nmap -sU <target>
+
+# Scan with default NSE scripts
+nmap -sC <target>
+
+# Probe open ports to determine service/version info
+nmap -sV <target>
+
+$ target : echo "IP address (192.168.0.1),CIDR (192.168.0.1/24),IP address range (192.168.0.1-25)" | tr ',' '\n'
+$ port : echo "Single port (22), Multiple ports (22,443),Range of ports (22-443)" | tr ',' '\n'
