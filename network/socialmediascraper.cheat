@@ -1,0 +1,32 @@
+% socialmediascraper, github, api, offline
+
+; Linux x86-64 only: GitHub CLI, Node >=20 and tar; install the separate extension first.
+; MIT client, dated 197-operation snapshot. No execution command, API key or data credits.
+; Provider docs: https://socialmediascraper.org/docs/
+; Source: https://github.com/shisan12323/gh-socialmediascraper
+; setup downloads a fixed verified public client bundle; subsequent plans are local.
+; The separate data service is paid. A local preview is not an account billing cap.
+
+# Show CLI help without downloading the client bundle
+gh socialmediascraper --help
+
+# Set up the fixed public client bundle without an API key
+gh socialmediascraper setup
+
+# Search the dated offline catalog for profile operations
+gh socialmediascraper search --query profile --limit 5
+
+# Inspect required inputs for the tiktok_profile operation
+gh socialmediascraper inspect --operation tiktok_profile
+
+# Preview a synthetic TikTok profile request and remove only its temporary JSON file
+(
+  set -eu
+  parameters_file=$(mktemp)
+  trap 'rm -f -- "$parameters_file"' EXIT
+  printf '%s\n' '{"handle":"synthetic_navi"}' > "$parameters_file"
+  gh socialmediascraper preview --operation tiktok_profile --parameters-file "$parameters_file"
+)
+
+# Preview a caller-owned JSON parameter file with spaces supported in its path
+gh socialmediascraper preview --operation tiktok_profile --parameters-file "<parameters_file>"
