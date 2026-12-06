@@ -1,6 +1,6 @@
 % socialmediascraper, github, api, offline
 
-; Linux x86-64 only: GitHub CLI, Node >=20 and tar; install the separate extension first.
+; Linux x86-64 or ARM64: GitHub CLI, Node >=20 and tar; install the separate extension first.
 ; MIT client, dated 197-operation snapshot. No execution command, API key or data credits.
 ; Provider docs: https://socialmediascraper.org/docs/
 ; Source: https://github.com/shisan12323/gh-socialmediascraper
