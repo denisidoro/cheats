@@ -1,0 +1,6 @@
+# Package Blood code as a Wasm npm module with JS/TS bindings
+bloodkit build
+# ABI compatibility checks (fail on breaking changes)
+bloodkit abi-check
+# Full CI release validation
+bloodkit release-check
